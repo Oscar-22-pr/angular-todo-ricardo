@@ -1,0 +1,22 @@
+<div class="card-ricardo">
+  <h2>Lista de Tareas de Ricardo</h2>
+
+  <div class="controles">
+    <input 
+      type="text" 
+      [(ngModel)]="nuevaTarea" 
+      placeholder="Escribe una tarea..."
+      (keyup.enter)="agregarTarea()"
+    >
+    <button (click)="agregarTarea()">Añadir</button>
+  </div>
+
+  <ul>
+    <li *ngFor="let tarea of listaTareas; let i = index">
+      <span>{{ i + 1 }}. {{ tarea }}</span>
+      <button class="btn-delete" (click)="borrarTarea(i)">Eliminar</button>
+    </li>
+  </ul>
+
+  <p *ngIf="listaTareas.length === 0">No hay tareas pendientes.</p>
+</div>
